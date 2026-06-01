@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeShield — Seguridad Inteligente para tu Hogar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:   #040f24;
+      --navy2:  #071534;
+      --teal:   #00c4d4;
+      --teal2:  #0af0e0;
+      --blue:   #1a72f0;
+      --white:  #f0f6ff;
+      --muted:  #7a9cc8;
+      --card:   #0a1f3d;
+      --card2:  #0d2448;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── UTILITIES ── */
+    .tag {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid rgba(0,196,212,.3);
+      border-radius: 2em;
+      padding: .25em .9em;
+      margin-bottom: 1rem;
+    }
+
+    h1,h2,h3 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(4,15,36,.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0,196,212,.12);
+    }
+    .nav-logo { display: flex; align-items: center; gap: .6rem; }
+    .nav-logo svg { width: 30px; height: 30px; }
+    .nav-logo span {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 800;
+      color: var(--white);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: .92rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal); color: var(--navy);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem;
+      border: none; border-radius: 2em; padding: .55em 1.4em;
+      cursor: pointer; transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--teal2); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 7rem 5% 4rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-bg .circle1 {
+      position: absolute; top: -10%; right: -8%;
+      width: 55vw; height: 55vw; max-width: 700px; max-height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(26,114,240,.18), transparent 70%);
+    }
+    .hero-bg .circle2 {
+      position: absolute; bottom: -15%; left: -10%;
+      width: 40vw; height: 40vw; max-width: 500px; max-height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,196,212,.1), transparent 65%);
+    }
+    .hero-bg .grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,196,212,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,196,212,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1100px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero-text h1 span { color: var(--teal); }
+    .hero-text p {
+      color: var(--muted); font-size: 1.05rem; max-width: 430px;
+      margin-bottom: 2rem; font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal); color: var(--navy);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem;
+      border: none; border-radius: 2em; padding: .75em 2em;
+      cursor: pointer; text-decoration: none;
+      transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--teal2); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: .9rem;
+      border: 1.5px solid rgba(240,246,255,.25); border-radius: 2em; padding: .75em 2em;
+      cursor: pointer; text-decoration: none;
+      transition: border-color .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--teal); transform: translateY(-2px); }
+
+    /* hero device mockup */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .shield-wrap {
+      position: relative; width: 280px; height: 320px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .shield-wrap::before {
+      content: '';
+      position: absolute; inset: -30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,196,212,.15), transparent 60%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: .6; }
+    }
+    .shield-svg { width: 200px; height: auto; filter: drop-shadow(0 0 40px rgba(0,196,212,.4)); }
+
+    /* badges on hero */
+    .badges {
+      display: flex; gap: .8rem; margin-top: 2.2rem; flex-wrap: wrap;
+    }
+    .badge {
+      display: flex; align-items: center; gap: .45rem;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(0,196,212,.2);
+      border-radius: 2em; padding: .4em 1em; font-size: .82rem; color: var(--muted);
+    }
+    .badge svg { width: 14px; height: 14px; color: var(--teal); }
+
+    /* ── STATS STRIP ── */
+    #stats {
+      background: var(--card);
+      border-top: 1px solid rgba(0,196,212,.1);
+      border-bottom: 1px solid rgba(0,196,212,.1);
+      padding: 2.5rem 5%;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+      text-align: center;
+    }
+    .stat-item h3 {
+      font-size: 2rem; font-weight: 800; color: var(--teal);
+    }
+    .stat-item p { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; margin-bottom: .7rem; }
+    .section-header p { color: var(--muted); max-width: 540px; margin: 0 auto; font-weight: 300; }
+
+    /* ── PROBLEMA ── */
+    #problema { background: var(--navy2); }
+    .problems-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .prob-card {
+      background: var(--card);
+      border: 1px solid rgba(0,196,212,.12);
+      border-radius: 16px; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: border-color .25s, transform .2s;
+    }
+    .prob-card:hover { border-color: rgba(0,196,212,.35); transform: translateY(-4px); }
+    .prob-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+    }
+    .prob-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(0,196,212,.1); border: 1px solid rgba(0,196,212,.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .prob-icon svg { width: 24px; height: 24px; color: var(--teal); }
+    .prob-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; letter-spacing: .02em; }
+    .prob-card p { font-size: .88rem; color: var(--muted); font-weight: 300; }
+
+    /* ── SOLUCIÓN ── */
+    .solution-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+    }
+    .sol-card {
+      background: var(--card2);
+      border: 1px solid rgba(26,114,240,.15);
+      border-radius: 14px; padding: 1.6rem;
+      text-align: center;
+      transition: border-color .25s, transform .2s;
+    }
+    .sol-card:hover { border-color: rgba(0,196,212,.4); transform: translateY(-4px); }
+    .sol-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0,196,212,.15), rgba(26,114,240,.15));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .sol-icon svg { width: 26px; height: 26px; color: var(--teal); }
+    .sol-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .5rem; }
+    .sol-card p { font-size: .82rem; color: var(--muted); font-weight: 300; }
+
+    /* ── KIT ── */
+    #kit { background: var(--navy2); }
+    .kit-table-wrap {
+      background: var(--card);
+      border: 1px solid rgba(0,196,212,.15);
+      border-radius: 20px; overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: rgba(0,196,212,.08); }
+    th {
+      font-family: 'Syne', sans-serif; font-size: .8rem;
+      font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); padding: 1rem 1.5rem; text-align: left;
+    }
+    td { padding: .9rem 1.5rem; font-size: .92rem; border-top: 1px solid rgba(255,255,255,.05); }
+    tr:hover td { background: rgba(0,196,212,.04); }
+    .td-func { color: var(--teal); font-weight: 400; }
+    .td-cost { color: var(--white); font-family: 'Syne', sans-serif; font-weight: 700; }
+    .kit-total {
+      background: linear-gradient(90deg, rgba(0,196,212,.18), rgba(26,114,240,.12));
+      border-top: 2px solid var(--teal) !important;
+    }
+    .kit-total td { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--white); }
+    .kit-total .td-cost { color: var(--teal); font-size: 1.15rem; }
+
+    /* ── CÓMO FUNCIONA ── */
+    .steps-row {
+      display: flex; gap: 0; align-items: flex-start; position: relative;
+      overflow-x: auto; padding-bottom: 1rem;
+    }
+    .step {
+      flex: 1; min-width: 160px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative; padding: 0 .5rem;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute; top: 22px; left: calc(50% + 22px); right: calc(-50% + 22px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), rgba(0,196,212,.15));
+    }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--teal); color: var(--navy);
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2; margin-bottom: 1rem; flex-shrink: 0;
+    }
+    .step h3 { font-size: .88rem; font-weight: 700; margin-bottom: .4rem; letter-spacing: .03em; }
+    .step p { font-size: .78rem; color: var(--muted); font-weight: 300; }
+
+    /* ── PRECIOS ── */
+    #precios { background: var(--navy2); }
+    .pricing-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 700px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid rgba(0,196,212,.15);
+      border-radius: 20px; padding: 2.5rem 2rem;
+      text-align: center; position: relative; overflow: hidden;
+      transition: transform .2s, border-color .2s;
+    }
+    .price-card:hover { transform: translateY(-5px); border-color: rgba(0,196,212,.4); }
+    .price-card.featured { border-color: var(--teal); }
+    .price-card.featured::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+    }
+    .price-label { font-family: 'Syne', sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: .7rem; }
+    .price-amount { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .price-unit { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+    .price-desc { font-size: .88rem; color: var(--muted); margin-top: 1rem; font-weight: 300; }
+
+    .why-list { margin-top: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .why-item { display: flex; align-items: flex-start; gap: .8rem; margin-bottom: .8rem; }
+    .why-check { color: var(--teal); font-size: 1rem; flex-shrink: 0; margin-top: .1rem; }
+    .why-item p { font-size: .93rem; color: var(--muted); }
+
+    /* ── VENTAJAS ── */
+    .ventajas-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem;
+    }
+    .vent-card {
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 14px; padding: 1.8rem;
+      display: flex; flex-direction: column; gap: .7rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .vent-card:hover { border-color: rgba(0,196,212,.3); transform: translateY(-3px); }
+    .vent-icon { font-size: 1.6rem; }
+    .vent-card h3 { font-size: .95rem; font-weight: 700; }
+    .vent-card p { font-size: .84rem; color: var(--muted); font-weight: 300; }
+
+    /* ── PLAN ── */
+    #plan { background: var(--navy2); }
+    .timeline { display: flex; flex-direction: column; gap: 0; max-width: 750px; margin: 0 auto; }
+    .tl-item { display: flex; gap: 2rem; position: relative; padding-bottom: 2rem; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 48px; }
+    .tl-dot {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: var(--card); border: 2px solid var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: .78rem; font-weight: 800;
+      color: var(--teal); z-index: 2;
+    }
+    .tl-line { flex: 1; width: 2px; background: rgba(0,196,212,.15); margin-top: 4px; }
+    .tl-content { padding: .4rem 0 0; flex: 1; }
+    .tl-content h3 { font-size: .95rem; font-weight: 700; color: var(--teal); margin-bottom: .3rem; letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; }
+    .tl-content p { font-size: .9rem; color: var(--muted); font-weight: 300; }
+
+    /* ── CTA ── */
+    #cta {
+      text-align: center; position: relative; overflow: hidden;
+      padding: 7rem 5%;
+    }
+    #cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,196,212,.1), transparent);
+    }
+    #cta h2 { font-size: clamp(2rem,4vw,3rem); font-weight: 800; margin-bottom: 1rem; position: relative; z-index: 2; }
+    #cta p { color: var(--muted); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2.5rem; position: relative; z-index: 2; font-weight: 300; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--card);
+      border-top: 1px solid rgba(0,196,212,.1);
+      padding: 2rem 5%; text-align: center;
+    }
+    footer p { color: var(--muted); font-size: .82rem; }
+    footer strong { color: var(--teal); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; }
+    .fade-up.visible { animation: fadeUp .6s ease forwards; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .badges { justify-content: center; }
+      .hero-visual { display: none; }
+      .problems-grid { grid-template-columns: 1fr; }
+      .solution-grid { grid-template-columns: 1fr 1fr; }
+      .ventajas-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 380px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .solution-grid { grid-template-columns: 1fr; }
+      .ventajas-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 3L4 10v10c0 9.4 6.8 18.2 16 20.4C29.2 38.2 36 29.4 36 20V10L20 3z" fill="url(#sg)" />
+      <path d="M14 20l4 4 8-8" stroke="#040f24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="sg" x1="4" y1="3" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00c4d4"/>
+          <stop offset="1" stop-color="#1a72f0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span>HomeShield</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#solucion">Solución</a></li>
+    <li><a href="#kit">Kit IoT</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#plan">Plan</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Contáctanos</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="circle1"></div>
+    <div class="circle2"></div>
+    <div class="grid-lines"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text fade-up">
+      <span class="tag">Florencia, Caquetá · 2026</span>
+      <h1>Seguridad inteligente para <span>tu hogar</span> y tu barrio</h1>
+      <p>Tecnología IoT accesible que convierte cada casa en un nodo de una red de seguridad vecinal compartida. Sin costos prohibitivos, sin complicaciones.</p>
+      <div class="hero-btns">
+        <a href="#solucion" class="btn-primary">Ver cómo funciona</a>
+        <a href="#precios" class="btn-outline">Ver precios</a>
+      </div>
+      <div class="badges">
+        <div class="badge">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Alertas en tiempo real
+        </div>
+        <div class="badge">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Red vecinal
+        </div>
+        <div class="badge">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          App móvil
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fade-up" style="animation-delay:.2s">
+      <div class="shield-wrap">
+        <svg class="shield-svg" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 10L20 42V100c0 52 32 98 80 115 48-17 80-63 80-115V42L100 10z" fill="url(#sh1)" opacity=".9"/>
+          <path d="M100 10L20 42V100c0 52 32 98 80 115 48-17 80-63 80-115V42L100 10z" stroke="url(#sh2)" stroke-width="2"/>
+          <path d="M70 110l20 20 40-40" stroke="#040f24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="100" cy="95" r="30" fill="rgba(255,255,255,.07)"/>
+          <defs>
+            <linearGradient id="sh1" x1="20" y1="10" x2="180" y2="225" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00c4d4" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#1a72f0" stop-opacity=".5"/>
+            </linearGradient>
+            <linearGradient id="sh2" x1="20" y1="10" x2="180" y2="225" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00c4d4"/>
+              <stop offset="1" stop-color="#1a72f0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat-item fade-up">
+      <h3>~$37K</h3>
+      <p>Costo del kit IoT (COP)</p>
+    </div>
+    <div class="stat-item fade-up" style="animation-delay:.1s">
+      <h3>1–2 h</h3>
+      <p>Tiempo de instalación</p>
+    </div>
+    <div class="stat-item fade-up" style="animation-delay:.2s">
+      <h3>15</h3>
+      <p>Clientes para punto de equilibrio</p>
+    </div>
+    <div class="stat-item fade-up" style="animation-delay:.3s">
+      <h3>$2M</h3>
+      <p>Ingresos recurrentes con 50 clientes</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="tag">El Problema</span>
+      <h2>La seguridad actual no funciona para todos</h2>
+      <p>Los sistemas tradicionales son costosos, aislados y lentos. Los barrios de Florencia lo sienten cada día.</p>
+    </div>
+    <div class="problems-grid">
+      <div class="prob-card fade-up">
+        <div class="prob-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Costos Altos</h3>
+        <p>Las alarmas tradicionales cuestan desde $500.000 COP solo de instalación, sin contar el mantenimiento mensual.</p>
+      </div>
+      <div class="prob-card fade-up" style="animation-delay:.1s">
+        <div class="prob-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </div>
+        <h3>Casas Aisladas</h3>
+        <p>Cada hogar trabaja solo. No hay comunicación entre vecinos ante una emergencia o situación sospechosa.</p>
+      </div>
+      <div class="prob-card fade-up" style="animation-delay:.2s">
+        <div class="prob-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        </div>
+        <h3>Sin Respuesta Rápida</h3>
+        <p>Cuando ocurre algo, nadie se entera a tiempo. No existe un sistema de alerta comunitaria accesible en la región.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section id="solucion">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="tag">Nuestra Solución</span>
+      <h2>Un kit IoT que conecta tu hogar con tu barrio</h2>
+      <p>HomeShield instala dispositivos de bajo costo que transforman cualquier hogar en un punto inteligente de una red vecinal compartida.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="sol-card fade-up">
+        <div class="sol-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+        </div>
+        <h3>Conectividad WiFi</h3>
+        <p>ESP32 conectado a la red del hogar, sin configuración compleja.</p>
+      </div>
+      <div class="sol-card fade-up" style="animation-delay:.1s">
+        <div class="sol-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        </div>
+        <h3>Alertas Instantáneas</h3>
+        <p>Notificaciones push al celular en tiempo real cuando se activa un sensor.</p>
+      </div>
+      <div class="sol-card fade-up" style="animation-delay:.2s">
+        <div class="sol-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3>Red Vecinal</h3>
+        <p>Los vecinos conectados se notifican entre sí automáticamente ante cualquier incidente.</p>
+      </div>
+      <div class="sol-card fade-up" style="animation-delay:.3s">
+        <div class="sol-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+        <h3>Control desde App</h3>
+        <p>Activa y desactiva el sistema desde el celular con un solo toque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section id="kit">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="tag">El Kit IoT</span>
+      <h2>Todo lo que necesitas, sin sobrecostos</h2>
+      <p>Componentes seleccionados por calidad y precio accesible, ensamblados por nuestro equipo técnico.</p>
+    </div>
+    <div class="kit-table-wrap fade-up">
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Función</th>
+            <th>Costo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Microcontrolador ESP32</td>
+            <td class="td-func">Cerebro del sistema con WiFi integrado</td>
+            <td class="td-cost">$20.000</td>
+          </tr>
+          <tr>
+            <td>Sensor de movimiento PIR</td>
+            <td class="td-func">Detecta presencia en habitaciones</td>
+            <td class="td-cost">$5.000</td>
+          </tr>
+          <tr>
+            <td>Sensor magnético de puerta</td>
+            <td class="td-func">Alerta cuando abren una puerta o ventana</td>
+            <td class="td-cost">$4.000</td>
+          </tr>
+          <tr>
+            <td>Buzzer / Sirena</td>
+            <td class="td-func">Alarma sonora local al activarse</td>
+            <td class="td-cost">$3.000</td>
+          </tr>
+          <tr>
+            <td>Caja y cableado</td>
+            <td class="td-func">Carcasa protectora y conexiones</td>
+            <td class="td-cost">$5.000</td>
+          </tr>
+          <tr class="kit-total">
+            <td colspan="2"><strong>TOTAL DEL KIT</strong></td>
+            <td class="td-cost">~$37.000 COP</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="tag">¿Cómo Funciona?</span>
+      <h2>Del contacto a la seguridad en un día</h2>
+      <p>Proceso simple, rápido y sin complicaciones técnicas para el cliente.</p>
+    </div>
+    <div class="steps-row fade-up">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Contratación</h3>
+        <p>Contacta por WhatsApp y agenda la visita</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Instalación</h3>
+        <p>Técnico instala el kit en 1–2 horas</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Configuración</h3>
+        <p>Conecta el WiFi y descarga la app</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Uso Diario</h3>
+        <p>Recibe alertas en tiempo real al celular</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h3>Red Vecinal</h3>
+        <p>Vecinos se notifican mutuamente</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="tag">Modelo de Ingresos</span>
+      <h2>Precios que caben en tu bolsillo</h2>
+      <p>Sin letras pequeñas. Sin contratos trampa. Solo seguridad real a precio justo.</p>
+    </div>
+    <div class="pricing-grid fade-up">
+      <div class="price-card">
+        <div class="price-label">Kit + Instalación</div>
+        <div class="price-amount">$120K</div>
+        <div class="price-unit">COP · Pago único</div>
+        <div class="price-desc">Instalación completa del kit IoT en tu hogar con configuración incluida.</div>
+      </div>
+      <div class="price-card featured">
+        <div class="price-label">Suscripción Mensual</div>
+        <div class="price-amount">$40K</div>
+        <div class="price-unit">COP / mes</div>
+        <div class="price-desc">Mantenimiento, soporte y acceso a la red vecinal compartida.</div>
+      </div>
+    </div>
+    <div class="why-list fade-up">
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <p>El costo del kit se recupera desde el primer mes de suscripción.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <p>Con solo 50 clientes activos: <strong style="color:var(--white)">$2.000.000 COP recurrentes al mes.</strong></p>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <p>Punto de equilibrio alcanzable con solo 15 clientes activos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENTAJAS -->
+<section id="ventajas">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="tag">¿Por qué HomeShield?</span>
+      <h2>Ventajas que nos diferencian</h2>
+    </div>
+    <div class="ventajas-grid">
+      <div class="vent-card fade-up">
+        <div class="vent-icon">💰</div>
+        <h3>Precio Accesible</h3>
+        <p>$120K de instalación frente a más de $500K de la competencia tradicional.</p>
+      </div>
+      <div class="vent-card fade-up" style="animation-delay:.08s">
+        <div class="vent-icon">🏘️</div>
+        <h3>Red Comunitaria</h3>
+        <p>El único sistema en la región con alertas compartidas entre vecinos.</p>
+      </div>
+      <div class="vent-card fade-up" style="animation-delay:.16s">
+        <div class="vent-icon">🤝</div>
+        <h3>Conocimiento Local</h3>
+        <p>Somos del barrio: confianza, cercanía y respuesta rápida cuando más se necesita.</p>
+      </div>
+      <div class="vent-card fade-up" style="animation-delay:.24s">
+        <div class="vent-icon">🚀</div>
+        <h3>Escalable</h3>
+        <p>Modelo replicable barrio a barrio sin cambiar la tecnología base.</p>
+      </div>
+      <div class="vent-card fade-up" style="animation-delay:.32s">
+        <div class="vent-icon">📈</div>
+        <h3>Ingresos Fijos</h3>
+        <p>Suscripción mensual que genera flujo de caja predecible y estable.</p>
+      </div>
+      <div class="vent-card fade-up" style="animation-delay:.4s">
+        <div class="vent-icon">📱</div>
+        <h3>Simple de Usar</h3>
+        <p>App intuitiva. No se necesita ninguna experiencia técnica previa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="tag">Plan de Acción</span>
+      <h2>De la idea al negocio en 6 meses</h2>
+      <p>Hoja de ruta clara con objetivos concretos en cada etapa.</p>
+    </div>
+    <div class="timeline fade-up">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">M1</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h3>Prototipo</h3>
+          <p>Ensamblar kit, programar ESP32, crear bot de Telegram para alertas.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">M2</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h3>Piloto Gratis</h3>
+          <p>Instalar en 3–5 hogares de conocidos y recoger feedback real del sistema.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">M3</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h3>Primera Venta</h3>
+          <p>Primer barrio de 10–15 casas con cobro real. Marketing por referidos.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">M4</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h3>Mejora</h3>
+          <p>Optimizar app y sensores con el feedback recogido de los primeros clientes.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">M5–6</div></div>
+        <div class="tl-content">
+          <h3>Expansión</h3>
+          <p>Segundo barrio y alianzas con juntas de acción comunal de Florencia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <span class="tag">Únete Ahora</span>
+    <h2>Barrios más seguros.<br>Tecnología accesible.</h2>
+    <p>Un negocio que crece con su comunidad. Contáctanos hoy y protege tu hogar y el de tus vecinos.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/573000000000" class="btn-primary">📲 Escríbenos por WhatsApp</a>
+      <a href="#como" class="btn-outline">Conocer más</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>HomeShield</strong> · Seguridad Inteligente para tu Hogar · Florencia, Caquetá · 2026</p>
+  <p style="margin-top:.4rem">Juan Pablo Delgado Noriega &amp; Luis Santiago Marlés Anacona</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
